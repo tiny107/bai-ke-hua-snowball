@@ -97,6 +97,8 @@ function clearBoss(){
     m.lane.visible=false;
     m.rageRing.visible=false;
     m.mark.visible=false;
+    if(m.warningGroup)m.warningGroup.visible=false;
+    if(m.warningRings)m.warningRings.forEach(function(r){r.visible=false;});
     m.ringMat.color.setHex(BOSS_KINDS[k].ringColor);
     if(m.haloMat)m.haloMat.color.setHex(BOSS_KINDS[k].ringColor);
     resetBossPose(m);
@@ -133,6 +135,8 @@ function spawnBoss(){
   boss.mesh.rageRing.visible=false;
   boss.mesh.lane.visible=false;
   boss.mesh.mark.visible=false;
+  if(boss.mesh.warningGroup)boss.mesh.warningGroup.visible=false;
+  if(boss.mesh.warningRings)boss.mesh.warningRings.forEach(function(r){r.visible=false;});
   boss.mesh.held.visible=true;
   resetBossPose(boss.mesh);
   boss.tx=player.x;boss.tz=player.z;
@@ -184,6 +188,7 @@ function hitBoss(dmg,hx,hz){
     boss.mesh.rageRing.visible=true;
     boss.mesh.lane.visible=false;
     boss.mesh.mark.visible=false;
+    if(boss.mesh.warningGroup)newBossClearWarn();
     toast(cfg.name+" 进入狂暴阶段！",2000);
     if(!reducedMotion&&settings.shake)shakeT=Math.max(shakeT,.42);
     burst(boss.x,2.0,boss.z,36,boss.kind==="aurora"?[0xb26bff,0x2ee6a8,0xffffff]:[0xff4d6d,0xffd166,0xffffff],5.5,2.8);
@@ -197,6 +202,7 @@ function hitBoss(dmg,hx,hz){
     boss.mesh.lane.visible=false;
     boss.mesh.mark.visible=false;
     boss.mesh.rageRing.visible=false;
+    if(boss.mesh.warningGroup)newBossClearWarn();
     if(byType.boss===undefined)byType.boss=0;
     byType.boss++;sodaKillHeal(boss.x,boss.z);
     var base=cfg.baseScore+(boss.tier-1)*cfg.scorePerTier;

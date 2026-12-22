@@ -31,6 +31,7 @@ JS_MODULES = [
     "10-boss-mesh.js",         # Boss/精英 HUD、Boss 模型与对象池
     "11-boss-frostcrown.js",   # 霜冕巨雪人：暴雪被动、生成/受击/掉落
     "12-boss-aurora.js",       # 极光雪后：连射/新星/召唤/瞬移/分身、Boss 更新
+    "12b-boss-new.js",         # 刻线官/霜旋/落星钟：弹幕技能与更新
     "13-hud.js",               # HUD、难度曲线、提示与飘字
     "14-entities.js",          # 敌人/目标/道具生成与拾取、暴风雪道具
     "15-combat.js",            # 投掷、统一命中入口、雪球更新
