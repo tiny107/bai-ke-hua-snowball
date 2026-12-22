@@ -239,6 +239,10 @@ function updateBoss(dt,t){
   }
   if(state!=="playing")return;
 
+  if(boss.kind==="ruler"||boss.kind==="frostspin"||boss.kind==="fallingstar"){
+    updateNewBoss(dt,t);
+    return;
+  }
   updateStorm(dt);
   updateAuroraPassive(dt); /* 被动常驻: Boss 眩晕时暴雪照常下, 不冻在半空 */
   if(boss.stun>0){ /* 眩晕：不移动不攻击不放技能，仍可被命中 */
