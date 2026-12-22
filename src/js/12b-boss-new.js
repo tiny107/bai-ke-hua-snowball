@@ -149,7 +149,7 @@ function updateNewBoss(dt,t){
         newBossLine(2,a,2.8,9,12,1.5,0,0,.45);
       }else if(b.kind==="frostspin"){
         var a2=Math.atan2(dx,dz)+(b.orbitDir>0?Math.PI/2:-Math.PI/2);
-        newBossLine(3,a2,.0,9.2,12,1.5,0,0,.45);
+        newBossLine(3,a2,1.8,9.2,12,1.5,0,0,.45);
       }else{
         var pts=[{x:player.x,z:player.z,r:1.15}];newBossWarn(pts);
         b.passiveMarkT=.4;b.state="passive_mark";
