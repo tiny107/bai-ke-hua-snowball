@@ -97,6 +97,8 @@ function clearBoss(){
     m.lane.visible=false;
     m.rageRing.visible=false;
     m.mark.visible=false;
+    if(m.warningGroup)m.warningGroup.visible=false;
+    if(m.warningRings)m.warningRings.forEach(function(r){r.visible=false;});
     m.ringMat.color.setHex(BOSS_KINDS[k].ringColor);
     if(m.haloMat)m.haloMat.color.setHex(BOSS_KINDS[k].ringColor);
     resetBossPose(m);
@@ -133,6 +135,8 @@ function spawnBoss(){
   boss.mesh.rageRing.visible=false;
   boss.mesh.lane.visible=false;
   boss.mesh.mark.visible=false;
+  if(boss.mesh.warningGroup)boss.mesh.warningGroup.visible=false;
+  if(boss.mesh.warningRings)boss.mesh.warningRings.forEach(function(r){r.visible=false;});
   boss.mesh.held.visible=true;
   resetBossPose(boss.mesh);
   boss.tx=player.x;boss.tz=player.z;
