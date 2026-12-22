@@ -152,7 +152,7 @@ function updateNewBoss(dt,t){
         newBossLine(3,a2,1.8,9.2,12,1.5,0,0,.45);
       }else{
         var pts=[{x:player.x,z:player.z,r:1.15}];newBossWarn(pts);
-        b.passiveMarkT=.4;b.state="passive_mark";
+        b.passiveX=player.x;b.passiveZ=player.z;b.passiveMarkT=.4;b.state="passive_mark";
       }
       b.passiveCool=b.phase===2?6.5:7.5;
     }
@@ -246,7 +246,7 @@ function updateNewBoss(dt,t){
       b.state="recover";b.timer=.9;b.skillCool=b.phase===2?4.4:5.4;
     }
   }else if(b.state==="passive_mark"){
-    b.passiveMarkT-=dt;if(b.passiveMarkT<=0){newBossClearWarn();newBossDropAt(b.passiveX===undefined?player.x:b.passiveX,b.passiveZ===undefined?player.z:b.passiveZ);b.state="walk";}
+    b.passiveMarkT-=dt;if(b.passiveMarkT<=0){newBossClearWarn();newBossDropAt(b.passiveX,b.passiveZ);b.state="walk";}
   }else if(b.state==="recover"){
     b.timer-=dt;body.position.y=Math.abs(Math.sin(t*12))*.05;
     if(b.timer<=0){body.position.y=0;b.state="walk";}
