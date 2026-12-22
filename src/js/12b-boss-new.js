@@ -79,7 +79,7 @@ function newBossLine(count,angle,spacing,speed,dmg,originY,offsetX,offsetZ,grav)
   for(var i=0;i<count;i++){
     var off=(i-(count-1)/2)*spacing;
     newBossBall(boss.x+px*off+(offsetX||0),originY||1.5,boss.z+pz*off+(offsetZ||0),
-      dx*speed,1.25,dz*speed,dmg,1,grav===undefined?.45:grav);
+      dx*speed,1.25,dz*speed,dmg,1,grav === undefined ? 0.45 : grav);
   }
 }
 function newBossRadial(count,startAngle,speed,dmg){
