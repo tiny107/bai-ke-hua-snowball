@@ -1,0 +1,170 @@
+</head>
+<body>
+<div id="stage">
+  <div id="gl"></div>
+  <div id="vignette"></div>
+  <div id="splat"></div>
+  <div id="flash"></div>
+  <div id="errBox" role="alert"></div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-cluster">
+        <div class="lab-row"><span class="lab"><span class="star">✦</span>分数</span><span id="comboVal"></span></div>
+        <div class="val" id="scoreVal">0</div>
+      </div>
+      <div class="hud-cluster" id="timeCluster">
+        <div class="time-line"><span class="lab">存活</span><span class="val" id="timeVal">00:00</span></div>
+        <div id="compass" aria-hidden="true"><div id="compassStrip"></div></div>
+      </div>
+      <div id="hudBtns">
+        <button class="icon-btn" id="pauseBtn" aria-label="暂停">
+          <svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg>
+        </button>
+        <button class="icon-btn" id="soundBtn" aria-label="声音开关">
+          <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-wave" d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.4 3.2 2.4 7.8 0 11"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="status" class="hidden">
+      <div class="status-main">
+        <div class="stat-group">
+          <div class="stat-head">
+            <span class="stat-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C12 21 4 15.5 4 9.8 4 6.8 6.2 4.5 9 4.5c1.7 0 3 .9 3 2.1 0-1.2 1.3-2.1 3-2.1 2.8 0 5 2.3 5 5.3C20 15.5 12 21 12 21z" fill="#ff8fab"/></svg>生命</span>
+            <span class="num" id="lifeVal">100 / 100</span>
+          </div>
+          <div class="bar"><i id="lifeFill"></i></div>
+        </div>
+        <div class="stat-group">
+          <div class="stat-head">
+            <span class="stat-name"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.5v6c0 4.5-3 7.6-7 9.5-4-1.9-7-5-7-9.5v-6z" fill="#a8e6ff"/><path d="M9 11.5l2 2 4-4" fill="none" stroke="#1c2f6e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>护甲</span>
+            <span class="num" id="armorVal">0 / 100</span>
+          </div>
+          <div class="bar"><i id="armorFill"></i></div>
+        </div>
+        <div id="ammoGroup" aria-label="雪球数量">
+          <svg class="snow-ico" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="14" r="7" fill="#f4faff" stroke="#a8e6ff" stroke-width="1.4"/>
+            <circle cx="8" cy="11.5" r="1.5" fill="#cfe9ff"/>
+            <circle cx="12.5" cy="16" r="1.1" fill="#cfe9ff"/>
+            <path d="M18.2 2.6l.9 2.7 2.7.9-2.7.9-.9 2.7-.9-2.7-2.7-.9 2.7-.9z" fill="#ffd166"/>
+          </svg>
+          <span id="ammoVal">50</span>
+          <span id="ammoHint"></span>
+        </div>
+      </div>
+      <div id="effects"></div>
+    </div>
+
+    <div id="bossHud">
+      <div class="boss-row">
+        <div><span id="bossTag">BOSS</span><span id="bossName">霜冕巨雪人</span></div>
+        <span id="bossHpText">22 / 22</span>
+      </div>
+      <div class="boss-bar"><div id="bossHpFill"></div></div>
+    </div>
+
+    <div id="eliteHud">
+      <div class="boss-row">
+        <div><span id="eliteTag">精英</span><span id="eliteDot"></span><span id="eliteName">连珠雪手</span></div>
+        <span id="eliteInfo"></span>
+      </div>
+      <div class="elite-bar"><div id="eliteHpFill"></div></div>
+    </div>
+  </div>
+
+  <div id="crosshair" class="hidden"><svg viewBox="0 0 34 34" aria-hidden="true"><g stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="17" y1="1.5" x2="17" y2="11"/><line x1="17" y1="23" x2="17" y2="32.5"/><line x1="1.5" y1="17" x2="11" y2="17"/><line x1="23" y1="17" x2="32.5" y2="17"/></g></svg></div>
+
+  <div id="joyHint" class="hidden">左半屏任意处按住即摇杆</div>
+  <div id="joyBase"><div id="joyKnob"></div></div>
+  <div id="throwWrap" class="hidden">
+    <button id="throwBtn" aria-label="投掷雪球">
+      <svg viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg>
+      <span class="txt">投掷</span>
+    </button>
+    <div id="throwCap">按住拖动微调 · 松手扔</div>
+  </div>
+
+  <div id="toast"></div>
+  <div id="pickupHint"></div>
+  <div id="popups"></div>
+
+  <div id="titleScreen" class="overlay">
+    <button class="icon-btn" id="titleSound" aria-label="声音开关">
+      <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-wave" d="M16 9c1.2 1.6 1.2 4.4 0 6M18.5 6.5c2.4 3.2 2.4 7.8 0 11"/></svg>
+    </button>
+    <div class="presents">SUTERA PRESENTS</div>
+    <h1 class="game-title">百可花<br><span class="pink">雪球大战</span></h1>
+    <div class="subtitle">星月小镇 · 无尽生存真 3D 雪球大作战</div>
+    <div class="spacer"></div>
+    <button id="startBtn">点击开始</button>
+    <div class="title-hint">左半屏任意处按住就是摇杆，落点即中心 · 拖动右半屏只左右转视角<br>
+      敌人会越来越多、越来越快，精英与 Boss 也会现身，躲进雪堡后面；捡道具、攒连击，活得久才是王</div>
+    <div class="best-line" id="titleBest"></div>
+  </div>
+
+  <div id="countScreen" class="overlay hidden">
+    <div id="countNum">3</div>
+    <div class="count-rules">
+      击倒敌人 <b>+100</b> · 精英 <b>+300~450</b> · Boss <b>+2200起</b><br>
+      无尽生存：活得越久敌人越多、移速和准头越高<br>
+      左半屏按住移动，拖屏转视角，点按或松开投掷键扔球<br>
+      雪堡挡雪球；热可可回血，冰手加速，暴风雪清场；散射/眩晕/爆炸/穿透/追踪/分裂武器限时强化
+    </div>
+  </div>
+
+  <div id="pauseScreen" class="overlay hidden">
+    <div class="panel">
+      <h2>暂停</h2>
+      <div class="pause-rules">
+        <b>移动</b> 左半屏任意处按住（落点即摇杆中心）/ WASD<br>
+        <b>视角</b> 拖动屏幕左右转 / QE / 鼠标移动<br>
+        <b>投掷</b> 投掷键按住拖动微调松手扔 / 点按屏幕 / 空格<br>
+        <b>道具</b> 走过去自动拾取；弹药太少会自动搓雪球
+      </div>
+      <div id="settingsBox">
+        <div class="set-row"><label>音效音量</label>
+          <input type="range" id="setSfx" min="0" max="150" step="5"><span class="set-val" id="setSfxVal"></span></div>
+        <div class="set-row"><label>音乐音量</label>
+          <input type="range" id="setBgm" min="0" max="150" step="5"><span class="set-val" id="setBgmVal"></span></div>
+        <div class="set-row"><label>鼠标灵敏度</label>
+          <input type="range" id="setMouse" min="40" max="200" step="5"><span class="set-val" id="setMouseVal"></span></div>
+        <div class="set-row"><label>触摸灵敏度</label>
+          <input type="range" id="setTouch" min="40" max="200" step="5"><span class="set-val" id="setTouchVal"></span></div>
+        <div class="set-row"><label>屏幕震动</label>
+          <input type="checkbox" id="setShake"><span class="set-val" id="setShakeVal"></span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="resumeBtn">继续战斗</button>
+        <button class="btn-ghost" id="restartBtn">重新开始</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="overScreen" class="overlay hidden">
+    <div class="panel">
+      <h2>最终得分</h2>
+      <div id="finalScore">0</div>
+      <div><span id="finalTime"></span></div>
+      <div><span id="rankTitle">雪球新手</span></div>
+      <div id="bestNote"></div>
+      <div class="stat-grid">
+        <div><span>命中</span><b id="stHits">0</b></div>
+        <div><span>准确率</span><b id="stAcc">0%</b></div>
+        <div><span>击倒敌人</span><b id="stEnemy">0</b></div>
+        <div><span>雪人靶</span><b id="stSnow">0</b></div>
+        <div><span>礼物</span><b id="stGift">0</b></div>
+        <div><span>星星汽水</span><b id="stSoda">0</b></div>
+        <div><span>最高连击</span><b id="stCombo">0</b></div>
+        <div><span>被击中</span><b id="stHurt">0</b></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" id="againBtn">再来一局</button>
+        <button class="btn-ghost" id="shareBtn">分享战绩</button>
+      </div>
+      <div id="shareMsg"></div>
+    </div>
+  </div>
+</div>
+
