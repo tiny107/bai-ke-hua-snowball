@@ -239,11 +239,13 @@ function buildAuroraMesh(){
 }
 
 function makeBoss(){
-  var meshes={frostcrown:buildBossMesh(),aurora:buildAuroraMesh()};
+  var meshes={frostcrown:buildBossMesh(),aurora:buildAuroraMesh(),ruler:buildNewBossMesh("ruler"),frostspin:buildNewBossMesh("frostspin"),fallingstar:buildNewBossMesh("fallingstar")};
   meshes.frostcrown.group.visible=false;
   meshes.aurora.group.visible=false;
+  meshes.ruler.group.visible=false;meshes.frostspin.group.visible=false;meshes.fallingstar.group.visible=false;
   scene.add(meshes.frostcrown.group);
   scene.add(meshes.aurora.group);
+  scene.add(meshes.ruler.group);scene.add(meshes.frostspin.group);scene.add(meshes.fallingstar.group);
   var cfg=BOSS_KINDS.frostcrown;
   boss={
     isBoss:true,kind:"frostcrown",cfg:cfg,meshes:meshes,mesh:meshes.frostcrown,
@@ -252,7 +254,7 @@ function makeBoss(){
     hp:cfg.baseHp,maxHp:cfg.baseHp,
     timer:0,cool:2,skillCool:4,ultToggle:0,
     chargeDx:0,chargeDz:0,chargeHit:false,chargeLeft:0,
-    burstLeft:0,burstT:0,orbitDir:1,orbitT:0,
+    burstLeft:0,burstT:0,orbitDir:1,orbitT:0,passiveCool:7,passiveMarkT:0,sweepI:0,sweepT:0,starPoints:[],
     scale:cfg.baseScale,hitRadius:cfg.hitRadius,hitMaxY:cfg.hitMaxY,
     hitFlash:0,tx:0,tz:0,ph:0,stun:0
   };
