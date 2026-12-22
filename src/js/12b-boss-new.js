@@ -170,7 +170,7 @@ function updateNewBoss(dt,t){
       if(b.kind==="ruler"){
         b.state="ruler_basic_prep";b.timer=.55;
       }else if(b.kind==="frostspin"){
-        b.state="spin_basic_prep";b.timer=.5;b.sweepI=0;b.sweepT=0;
+        b.state="spin_basic_prep";b.timer=.5;b.sweepI=0;b.sweepT=0;b.sweepBaseAngle=Math.atan2(dx,dz);
       }else{
         b.state="star_basic_prep";b.timer=.7;
         var a3=Math.atan2(dx,dz),px=Math.cos(a3),pz=-Math.sin(a3);
@@ -202,7 +202,7 @@ function updateNewBoss(dt,t){
     b.timer-=dt;b.sweepT-=dt;
     if(b.timer<=0){m.mark.visible=false;
       if(b.sweepI<7&&b.sweepT<=0){
-        var a=Math.atan2(dx,dz)+(-54+b.sweepI*18)*Math.PI/180;
+        var a=(b.sweepBaseAngle||Math.atan2(dx,dz))+(-54+b.sweepI*18)*Math.PI/180;
         newBossLine(1,a,0,12,12,1.5,0,0,.45);b.sweepI++;b.sweepT=.16;
       }
       if(b.sweepI>=7){b.state="walk";}
