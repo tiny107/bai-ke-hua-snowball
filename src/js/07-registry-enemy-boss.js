@@ -289,8 +289,12 @@ var BOSS_KINDS={
     hitRadius:1.25,hitMaxY:4.2,rageHitRadius:1.37,rageHitMaxY:4.6,
     ringColor:0x2ee6a8,rageRingColor:0xb26bff
   }
+
+  ruler:{name:"霜尺测绘师「刻线官」",baseHp:22,hpPerTier:4,maxHpCap:46,baseScore:2300,scorePerTier:400,hitScore:15,baseSpeed:3.25,speedPerTier:.22,maxSpeed:4.6,baseScale:2.15,rageScale:2.32,rageRatio:.5,dropCount:3,hitRadius:1.34,hitMaxY:4.35,rageHitRadius:1.46,rageHitMaxY:4.7,keepDist:[13,19],ringColor:0x75e5ff,rageRingColor:0xff4d6d},
+  frostspin:{name:"回雪舞姬「霜旋」",baseHp:20,hpPerTier:4,maxHpCap:44,baseScore:2400,scorePerTier:400,hitScore:15,baseSpeed:3.65,speedPerTier:.22,maxSpeed:4.9,baseScale:2.05,rageScale:2.22,rageRatio:.5,dropCount:3,hitRadius:1.25,hitMaxY:4.2,rageHitRadius:1.36,rageHitMaxY:4.55,keepDist:[19,26],ringColor:0x65e8c5,rageRingColor:0xb58cff},
+  fallingstar:{name:"雪幕巡礼者「落星钟」",baseHp:21,hpPerTier:4,maxHpCap:45,baseScore:2350,scorePerTier:400,hitScore:15,baseSpeed:2.9,speedPerTier:.18,maxSpeed:4.3,baseScale:2.2,rageScale:2.38,rageRatio:.5,dropCount:3,hitRadius:1.33,hitMaxY:4.35,rageHitRadius:1.45,rageHitMaxY:4.7,keepDist:[22,30],ringColor:0xffd166,rageRingColor:0x9be7ff}
 };
-function bossKindForTier(tier){return tier%2===0?"aurora":"frostcrown";}
+function bossKindForTier(tier){var seq=["frostcrown","aurora","ruler","frostspin","fallingstar"];return seq[(tier-1)%seq.length];}
 
 var bossTier=0,bossDefeated=0;
 var nextBossTime=BOSS_CFG.firstTime,nextBossKills=BOSS_CFG.firstKills;
