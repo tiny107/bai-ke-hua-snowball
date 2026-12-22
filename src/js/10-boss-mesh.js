@@ -66,7 +66,7 @@ function updateBossHUD(){
   var pct=clamp(hp/Math.max(1,boss.maxHp),0,1)*100;
   bossHud.fill.style.width=pct+"%";
   bossHud.text.textContent=hp+" / "+boss.maxHp;
-  bossHud.tag.textContent=boss.phase===2?"狂暴 BOSS":"BOSS Lv."+boss.tier;
+  bossHud.tag.textContent=boss.phase===2?"狂暴 · "+(boss.cfg&&boss.cfg.tag||"BOSS"):((boss.cfg&&boss.cfg.tag)?boss.cfg.tag+" · Lv."+boss.tier:"BOSS Lv."+boss.tier);
   bossHud.name.textContent=boss.cfg?boss.cfg.name:"BOSS";
 }
 
