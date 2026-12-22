@@ -91,10 +91,11 @@ function newBossRadial(count,startAngle,speed,dmg){
 function newBossWarn(points){
   var m=boss.mesh;
   m.warningGroup.visible=true;
+  m.warningGroup.scale.setScalar(1/(boss.scale||1));
   for(var i=0;i<m.warningRings.length;i++){
     var r=m.warningRings[i],p=points[i];
     r.visible=!!p;
-    if(p){r.position.x=p.x-boss.x;r.position.z=p.z-boss.z;r.scale.setScalar(p.r||1);}
+    if(p){r.position.x=p.x-boss.x;r.position.z=p.z-boss.z;r.scale.setScalar((p.r||1)/.6);}
   }
 }
 function newBossClearWarn(){
